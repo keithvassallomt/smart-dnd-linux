@@ -27,6 +27,10 @@
   <developer id="com.keithvassallo">
     <name>Keith Vassallo</name>
   </developer>
+  <branding>
+    <color type="primary" scheme_preference="light">#FCD7B3</color>
+    <color type="primary" scheme_preference="dark">#312C3B</color>
+  </branding>
   <screenshots>
     <screenshot type="default">
       <caption>Recurring schedules, including windows that run past midnight</caption>

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Software stores such as FriendlyHub showed the app's banner as a plain white block.
+  The app now declares its brand colours, so the banner uses the icon's peach in
+  light mode and its navy in dark mode.
+
 ## [0.1.0] - 2026-10-01
 
 ### Added
