@@ -166,7 +166,9 @@ class SmartDndDaemon:
         interface_name: str,
         signal_name: str,
         parameters: GLib.Variant,
+        user_data: Any = None,
     ) -> None:
+        # signal_subscribe passes user data, so PyGObject adds it as a seventh argument.
         about_to_sleep = parameters.get_child_value(0).get_boolean()
         if not about_to_sleep:
             logger.info("System resumed from sleep. Re-evaluating rules...")

@@ -174,3 +174,47 @@ def test_refresh_events_blocking_feeds_one_shot_evaluate(make_daemon):
     status = d.evaluate()
     assert status.reason == "calendar"
     assert not d._fetch_in_flight
+
+
+def prepare_for_sleep(daemon, about_to_sleep: bool) -> None:
+    """Deliver logind's PrepareForSleep the way PyGObject does: with the user data
+    from signal_subscribe as a trailing seventh argument."""
+    daemon._on_prepare_for_sleep(
+        None,
+        ":1.2",
+        "/org/freedesktop/login1",
+        "org.freedesktop.login1.Manager",
+        "PrepareForSleep",
+        GLib.Variant("(b)", (about_to_sleep,)),
+        None,
+    )
+
+
+def test_resume_from_sleep_refetches_events_and_reevaluates(make_daemon):
+    cal = FakeCalendar()
+    d = make_daemon(calendar=cal)
+    d.evaluate()
+    wait_for_fetch(d)
+    assert cal.fetches == 1
+    queries = FakePluginManager.notifications.queries
+
+    prepare_for_sleep(d, False)
+    wait_for_fetch(d)
+
+    # The fresh cache was thrown away and refetched, and the rules re-evaluated.
+    assert cal.fetches == 2
+    assert FakePluginManager.notifications.queries > queries
+
+
+def test_going_to_sleep_does_nothing(make_daemon):
+    cal = FakeCalendar()
+    d = make_daemon(calendar=cal)
+    d.evaluate()
+    wait_for_fetch(d)
+    queries = FakePluginManager.notifications.queries
+
+    prepare_for_sleep(d, True)
+
+    assert not d._fetch_in_flight
+    assert cal.fetches == 1
+    assert FakePluginManager.notifications.queries == queries

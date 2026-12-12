@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Waking from sleep now re-checks your schedules and calendar straight away. Before, the
+  check after a wake crashed, so Do Not Disturb could stay in the wrong state for up to 15
+  minutes (for example, still on after a meeting that ended while the laptop slept).
+
 ## [0.1.1] - 2026-10-18
 
 ### Fixed
