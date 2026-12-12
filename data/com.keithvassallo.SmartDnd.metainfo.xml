@@ -50,6 +50,14 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.1.2" date="2026-12-12">
+      <description>
+        <p>Fixed:</p>
+        <ul>
+          <li>Waking from sleep now re-checks your schedules and calendar straight away. Before, the check after a wake crashed, so Do Not Disturb could stay in the wrong state for up to 15 minutes (for example, still on after a meeting that ended while the laptop slept).</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-10-18">
       <description>
         <p>Fixed:</p>
