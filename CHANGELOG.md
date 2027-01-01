@@ -9,7 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Notification systems**: Add support for Noctalia shell
+- **Notification systems**: Add support for Noctalia shell. Thanks to
+  [Dan Pollak](https://github.com/Danp2) for contributing this.
 
 ### Fixed
 
