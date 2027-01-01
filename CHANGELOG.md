@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2027-01-01
+
 ### Added
 
 - **Notification systems**: Add support for Noctalia shell. Thanks to
@@ -70,7 +72,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Packages for Debian and Ubuntu (`.deb`), Fedora (`.rpm`), Arch Linux (AUR:
   `smart-dnd` and `smart-dnd-git`) and Flatpak (via FriendlyHub), plus a Python wheel.
 
-[Unreleased]: https://github.com/keithvassallomt/smart-dnd-linux/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/keithvassallomt/smart-dnd-linux/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/keithvassallomt/smart-dnd-linux/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/keithvassallomt/smart-dnd-linux/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/keithvassallomt/smart-dnd-linux/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/keithvassallomt/smart-dnd-linux/releases/tag/v0.1.0

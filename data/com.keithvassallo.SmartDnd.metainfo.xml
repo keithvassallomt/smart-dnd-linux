@@ -50,6 +50,18 @@
     </screenshot>
   </screenshots>
   <releases>
+    <release version="0.2.0" date="2027-01-01">
+      <description>
+        <p>Added:</p>
+        <ul>
+          <li>Notification systems: Add support for Noctalia shell. Thanks to Dan Pollak for contributing this.</li>
+        </ul>
+        <p>Fixed:</p>
+        <ul>
+          <li>Flatpak: Commands sent to your desktop shell now carry the current Wayland display, so shells that need it to be found (such as Noctalia) can be controlled even when the compositor doesn't share its environment with D-Bus and systemd.</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.2" date="2026-12-12">
       <description>
         <p>Fixed:</p>
