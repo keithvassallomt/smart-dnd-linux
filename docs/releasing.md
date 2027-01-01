@@ -41,8 +41,8 @@ For a breaking change the inference can't see, bump explicitly first: `just bump
 (or `minor`, `patch`, `X.Y.Z`), commit, then `just release`, which keeps a version that isn't
 tagged yet. `just bump-version` on its own only edits files; it never commits.
 
-The GitHub release notes are that version's `CHANGELOG.md` section, an install guide, and GitHub's
-"Full Changelog" link. The deb, rpm and AUR versions are set from the tag at build time; their
+The GitHub release notes are that version's `CHANGELOG.md` section, an install guide with the
+FriendlyHub badge (written in `release.yml`), and GitHub's "Full Changelog" link. The deb, rpm and AUR versions are set from the tag at build time; their
 files in `packaging/` don't need bumping.
 
 ### If the release workflow fails

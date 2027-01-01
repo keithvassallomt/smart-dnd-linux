@@ -188,7 +188,9 @@ jobs:
 
           ## Install
 
-          - **Flatpak**: from [FriendlyHub](https://friendlyhub.org), or \`smart-dnd-$VERSION-x86_64.flatpak\` below
+          [<img alt="Available on FriendlyHub" src="https://github.com/user-attachments/assets/f040a09f-308d-4bfe-86e2-176752e7b4a8">](https://friendlyhub.org/apps/com.keithvassallo.SmartDnd)
+
+          - **Flatpak**: from [FriendlyHub](https://friendlyhub.org/apps/com.keithvassallo.SmartDnd), or \`smart-dnd-$VERSION-x86_64.flatpak\` below
           - **Arch Linux**: [\`smart-dnd\`](https://aur.archlinux.org/packages/smart-dnd) on the AUR
           - **Debian / Ubuntu**: \`smart-dnd_$VERSION-1_all.deb\`
           - **Fedora**: the \`.rpm\` below
