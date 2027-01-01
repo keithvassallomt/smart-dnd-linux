@@ -32,7 +32,21 @@ def test_friendlyhub_manifest_builds_from_the_tag():
 
 
 def test_host_argv_wraps_only_inside_flatpak(monkeypatch):
+    monkeypatch.delenv("WAYLAND_DISPLAY", raising=False)
     monkeypatch.setattr(host, "IN_FLATPAK", False)
     assert host.host_argv(["dunstctl", "is-paused"]) == ["dunstctl", "is-paused"]
     monkeypatch.setattr(host, "IN_FLATPAK", True)
     assert host.host_argv(["dunstctl", "is-paused"]) == ["flatpak-spawn", "--host", "dunstctl", "is-paused"]
+
+
+def test_host_argv_passes_the_wayland_display_to_the_host(monkeypatch):
+    monkeypatch.setenv("WAYLAND_DISPLAY", "wayland-1")
+    monkeypatch.setattr(host, "IN_FLATPAK", False)
+    assert host.host_argv(["noctalia", "msg"]) == ["noctalia", "msg"]
+    monkeypatch.setattr(host, "IN_FLATPAK", True)
+    assert host.host_argv(["noctalia", "msg"]) == [
+        "flatpak-spawn", "--host", "--env=WAYLAND_DISPLAY=wayland-1", "noctalia", "msg",
+    ]
+    # Flatpak rewrites names it doesn't recognise to wayland-0, so that value isn't trustworthy.
+    monkeypatch.setenv("WAYLAND_DISPLAY", "wayland-0")
+    assert host.host_argv(["noctalia", "msg"]) == ["flatpak-spawn", "--host", "noctalia", "msg"]

@@ -21,10 +21,19 @@ def host_argv(argv: Sequence[str]) -> List[str]:
     Notification daemons are controlled through host CLIs (caelestia, swaync-client,
     dunstctl) that do not exist inside the sandbox. Needs the manifest's
     --talk-name=org.freedesktop.Flatpak permission.
+
+    Host commands get the environment of Flatpak's session helper, not ours, and that
+    lacks WAYLAND_DISPLAY when the compositor doesn't export it to D-Bus/systemd. Shell
+    CLIs such as `noctalia msg` use it to find their socket, so pass ours on. "wayland-0"
+    is left out: Flatpak also substitutes it for display names it doesn't recognise.
     """
-    if IN_FLATPAK:
-        return ["flatpak-spawn", "--host", *argv]
-    return list(argv)
+    if not IN_FLATPAK:
+        return list(argv)
+    spawn = ["flatpak-spawn", "--host"]
+    display = os.environ.get("WAYLAND_DISPLAY")
+    if display and display != "wayland-0":
+        spawn.append(f"--env=WAYLAND_DISPLAY={display}")
+    return [*spawn, *argv]
 
 
 def which_host(name: str) -> Optional[str]:

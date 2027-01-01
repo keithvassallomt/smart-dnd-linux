@@ -115,6 +115,9 @@ Triggers: the timer, IPC `save_config` / `evaluate` / `toggle_dnd`, resume from 
   versions are set from the tag by the release workflow.
 - **Flatpak sandbox rules:**
   - Any subprocess call to a host tool must go through `host.host_argv` / `which_host`.
+  - Host commands run with the Flatpak session helper's environment, not the sandbox's.
+    `host_argv` forwards `WAYLAND_DISPLAY` (except `wayland-0`, which Flatpak also substitutes for
+    names it doesn't recognise); anything else a host CLI needs has to be passed the same way.
   - The daemon must be started as its own instance (`flatpak-spawn smart-dnd daemon`): when a
     Flatpak's main process exits, everything else in its sandbox is killed.
   - Config lives in `~/.var/app/com.keithvassallo.SmartDnd/config`; only the IPC socket dir is

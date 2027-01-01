@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Notification systems**: Add support for Noctalia shell
 
+### Fixed
+
+- **Flatpak**: Commands sent to your desktop shell now carry the current Wayland display, so
+  shells that need it to be found (such as Noctalia) can be controlled even when the compositor
+  doesn't share its environment with D-Bus and systemd.
+
 ## [0.1.2] - 2026-12-12
 
 ### Fixed
