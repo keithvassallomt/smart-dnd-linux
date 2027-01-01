@@ -29,6 +29,7 @@ Smart DND is built with a pluggable architecture:
   - `caelestia`: Direct IPC to Caelestia Quickshell desktop.
   - `swaync`: SwayNotificationCenter (`swaync-client`).
   - `dunst`: Dunst (`dunstctl`).
+  - `noctalia`: Direct IPC to Noctalia desktop.
   - Drop-in custom plugins via `~/.config/smart-dnd/plugins/notifications/`.
 - **GUI Frontends**:
   - `adwaita`: Native Libadwaita (GTK 4) preferences window matching GNOME HIG.

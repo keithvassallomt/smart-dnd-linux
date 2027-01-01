@@ -12,6 +12,7 @@ def test_builtin_plugins_discovered():
     assert "caelestia" in pm.notification_plugins
     assert "swaync" in pm.notification_plugins
     assert "dunst" in pm.notification_plugins
+    assert "noctalia" in pm.notification_plugins
     assert "adwaita" in pm.gui_plugins
 
 
@@ -24,6 +25,39 @@ def test_instantiate_plugins():
     notif = pm.get_notification_plugin("caelestia")
     assert isinstance(notif, NotificationPlugin)
     assert notif.plugin_id == "caelestia"
+
+    noctalia = pm.get_notification_plugin("noctalia")
+    assert isinstance(noctalia, NotificationPlugin)
+    assert noctalia.plugin_id == "noctalia"
+
+
+def test_noctalia_dnd_commands(monkeypatch):
+    from types import SimpleNamespace
+    from smart_dnd.plugins.notifications import noctalia
+
+    calls = []
+    status = {"stdout": "on\n"}
+
+    def fake_run(argv, **kwargs):
+        calls.append(argv)
+        return SimpleNamespace(stdout=status["stdout"], stderr="", returncode=0)
+
+    monkeypatch.setattr(noctalia, "which_host", lambda name: name)
+    monkeypatch.setattr(noctalia, "host_argv", list)
+    monkeypatch.setattr(noctalia.subprocess, "run", fake_run)
+
+    plugin = noctalia.NoctaliaNotificationPlugin()
+    assert plugin.is_dnd_enabled() is True
+    status["stdout"] = "off\n"
+    assert plugin.is_dnd_enabled() is False
+    assert plugin.set_dnd(True) is True
+    assert plugin.set_dnd(False) is True
+    assert calls == [
+        ["noctalia", "msg", "notification-dnd-status"],
+        ["noctalia", "msg", "notification-dnd-status"],
+        ["noctalia", "msg", "notification-dnd-set", "on"],
+        ["noctalia", "msg", "notification-dnd-set", "off"],
+    ]
 
 
 def test_custom_user_plugin_discovery(tmp_path, monkeypatch):

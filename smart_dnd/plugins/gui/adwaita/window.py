@@ -26,7 +26,7 @@ SAVE_DEBOUNCE_MS = 400
 
 FALLBACK_PLUGINS: Dict[str, List[str]] = {
     "calendar": ["evolution"],
-    "notifications": ["caelestia", "swaync", "dunst"],
+    "notifications": ["caelestia", "swaync", "dunst", "noctalia"],
     "gui": ["adwaita"],
 }
 

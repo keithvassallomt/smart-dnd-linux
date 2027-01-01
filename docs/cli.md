@@ -69,6 +69,7 @@ Calendar Backends:
 Notification Systems:
   • caelestia: Caelestia Shell
   • dunst: Dunst
+  • noctalia: Noctalia Shell
   • swaync: SwayNotificationCenter
 
 GUI Frontends:

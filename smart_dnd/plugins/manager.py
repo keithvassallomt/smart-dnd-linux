@@ -86,6 +86,14 @@ class PluginManager:
             except Exception as e:
                 logger.debug("SwayNC plugin not available: %s", e)
 
+        # Notifications: Noctalia
+        if "noctalia" not in self.notification_plugins:
+            try:
+                from smart_dnd.plugins.notifications.noctalia import NoctaliaNotificationPlugin
+                self.notification_plugins["noctalia"] = NoctaliaNotificationPlugin
+            except Exception as e:
+                logger.debug("Noctalia plugin not available: %s", e)
+
         # Notifications: Dunst
         if "dunst" not in self.notification_plugins:
             try:
