@@ -39,7 +39,9 @@ Smart DND is built with a pluggable architecture:
 
 ## Installation
 
-- **Flatpak** from [FriendlyHub](https://friendlyhub.org):
+[<img alt="Available on FriendlyHub" src="https://github.com/user-attachments/assets/f040a09f-308d-4bfe-86e2-176752e7b4a8">](https://friendlyhub.org/apps/com.keithvassallo.SmartDnd)
+
+- **Flatpak** from [FriendlyHub](https://friendlyhub.org/apps/com.keithvassallo.SmartDnd):
   ```bash
   flatpak remote-add --if-not-exists friendlyhub https://dl.friendlyhub.org/repo/friendlyhub.flatpakrepo
   flatpak install friendlyhub com.keithvassallo.SmartDnd
