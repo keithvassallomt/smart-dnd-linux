@@ -62,7 +62,7 @@ A key design principle is **never stomping on manual user intent**:
 
 Smart DND defines three Service Provider Interfaces (SPI):
 1. **Calendar Backend**: Abstracts event sources (Evolution Data Server, Google Calendar, CalDAV, local ICS).
-2. **Notification Backend**: Abstracts DND controllers (Caelestia, SwayNotificationCenter, Dunst, Mako, etc.).
+2. **Notification Backend**: Abstracts DND controllers (Caelestia, Noctalia, SwayNotificationCenter, Dunst, Mako, etc.).
 3. **GUI Frontend**: Abstracts settings frontends (Libadwaita, Qt, Web, etc.).
 
 See the [Plugin Guide](plugin-guide.md) to learn how to write custom plugins.

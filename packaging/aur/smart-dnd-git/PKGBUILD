@@ -23,6 +23,7 @@ optdepends=(
     'caelestia-cli: control Caelestia shell notifications'
     'swaync: control SwayNotificationCenter'
     'dunst: control Dunst'
+    'noctalia: control Noctalia shell notifications'
 )
 provides=('smart-dnd')
 conflicts=('smart-dnd')
